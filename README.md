@@ -1,68 +1,71 @@
-Eye Workout
-===================
+# 👁️ Eye Workout
 
-Do you want to improve your vision? Regular eye exercises may help you to improve eyesight and prevent eye diseases such as nearsightedness and farsightedness. This application contains eye exercises which might become a part of your vision therapy.
+**A moment for your eyes.**
 
-Did you know?
--------------
+Eye Workout is a **free, open-source eye exercise and relaxation app** designed to help you take mindful breaks from screens through guided eye movements, blinking and relaxation routines.
 
-My Eye Workout was the very first free and open source eye fitness application ever released. It was inspired by [Eye Workout](https://apps.apple.com/us/app/eye-workout/id763029932) (iOS app), [Toby Tarsier’s Eye Fitness Workout](http://www.janessig.com/new-app-toby-tarsiers-eye-fitness-workout/) (commercial mac app) and [Eye Care Plus](https://play.google.com/store/apps/details?id=com.eyeexamtest.eyecareplus&hl=en_US) (Android app).
+![Eye Workout promotional banner](imgs/promo.png)
 
-Screenshots
--------------
-![](https://raw.githubusercontent.com/michaelsboost/Eye-Workout/gh-pages/screenshot.png)
-![](https://raw.githubusercontent.com/michaelsboost/Eye-Workout/gh-pages/screenshot2.png)
+[![Launch Eye Workout](https://img.shields.io/badge/🚀_Launch-Eye_Workout-16a34a?style=for-the-badge)](https://michaelsboost.com/Eye-Workout/)
+[![Version](https://img.shields.io/badge/version-2.0.0-ff2b75?style=for-the-badge)](https://github.com/michaelsboost/Eye-Workout)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/michaelsboost/Eye-Workout?style=for-the-badge)](https://github.com/michaelsboost/Eye-Workout/stargazers)
+[![Issues](https://img.shields.io/github/issues/michaelsboost/Eye-Workout?style=for-the-badge)](https://github.com/michaelsboost/Eye-Workout/issues)
 
-Version
--------------
+**[▶️ Start your workout](https://michaelsboost.com/Eye-Workout/) · [💻 View source](https://github.com/michaelsboost/Eye-Workout) · [💚 Donate](https://michaelsboost.com/donate)**
 
-0.1
+---
 
-License
--------------
+## ✨ What can you do?
 
-MIT
+- 👁️ **Practice eight guided exercises**, including palming, directional movements, eye circles and near–far focus.
+- 🧘 **Relax** with a complete workout or choose individual exercises.
+- 🔊 **Follow spoken instructions** with optional browser-native voice guidance.
+- ⏱️ **Follow visual cues**, animated blinking and countdown timers with pause, restart and skip controls.
+- 📈 **Track completed sessions** locally in your browser.
+- 📚 **Explore** historical literature, the Bates Method and modern eye-care resources.
+- 📱 **Use any screen size** with a responsive, nature-inspired interface.
 
-Shortcut Keys
--------------
+## 🌿 What's new in 2.0?
 
-* Spacebar - Start workout
-* Left Arrow Key - Redo completed exercise
-* Right Arrow Key - Start next exercise
-* Escape - Quit workout
+Rebuilt from the ground up with Alpine.js and Tailwind CSS, Eye Workout returns with a modern interface, refreshed branding, animated exercise guidance and an educational resource library while retaining its original approach to guided eye exercises.
 
-Tech
--------------
+## ⌨️ Keyboard shortcuts
 
-Eye Workout uses a number of open source projects to work properly:
+| Key | Action |
+| --- | --- |
+| Space | Start workout / pause / resume |
+| ← | Restart current exercise |
+| → | Next exercise |
+| Esc | Exit workout |
 
-* [jQuery](http://jquery.com/) - duh
-* [Normalize](https://github.com/necolas/normalize.css) - CSS reset library
-* [AlertifyJS](https://github.com/fabien-d/alertify.js/tree/0.3) - Customizable notification system
-* [Poly UI Kit](https://github.com/Guilh/Poly) - Beautiful and customizable responsive interface library
-* [SweetAlert2](https://sweetalert2.github.io/) - Stylish alert dialog
-* [Hint.CSS](https://kushagra.dev/lab/hint/) - Beautiful css tooltips
-* [GSAP](https://greensock.com/gsap/) - Used for the animation
-  
-Development
--------------
+## 🛠️ Built with
 
-Want to contribute? Great!
+- [Alpine.js](https://alpinejs.dev/) — reactive interface
+- [Tailwind CSS](https://tailwindcss.com/) — responsive styling
+- Native JavaScript, SVG, Web Speech API and LocalStorage
+- [kodeWeave](https://michaelsboost.com/kodeWeave/) — browser-based development
 
-*As of September 14th, 2019 My Eye Workout is no longer an active project.
-All updates as of that date and on are solely contributor based implementations.*
+No account or build process is required for the kodeWeave project. Import the project JSON into kodeWeave and run the preview. Internet access is required to load the CDN dependencies; voice availability depends on your browser and device.
 
-You can submit a pull request or simply share the project :)
+## 📖 A note on eye health
 
-Of course, Eye Workout is free and open source, so you can always fork the project and have fun :)
+Eye Workout is intended for relaxation and general wellness, not as medical treatment. Historical approaches such as the Bates Method are included for educational purposes. Eye exercises have not been shown to correct refractive errors such as myopia or hyperopia. Do not press on your eyes or continue exercises that cause discomfort. Consult an eye-care professional for vision concerns.
 
-[![ko-fi](https://az743702.vo.msecnd.net/cdn/kofi2.png?v=0)](https://ko-fi.com/michaelsboost)
+## 🤝 Contribute
 
-If Eye Workout was at all helpful for you. You can show your appreciation a few ways...
+Eye Workout is free and open source. Feedback, bug reports, improvements and pull requests are welcome.
 
-1) Registering on my store as a customer: http://michaelsboost.com/store
-2) Buying me a coffee! http://ko-fi.com/michaelsboost
-3) Purchasing one of my t-shirts: https://michaelsboost.com/gear
-4) Purchasing any of my art: https://deviantart.com/michaelsboost
-5) Donating via PayPal: https://michaelsboost.com/donate
-6) Donating via SquareCash: https://cash.me/$michaelsboost
+**[🐛 Report an issue](https://github.com/michaelsboost/Eye-Workout/issues) · [⭐ Star the repo](https://github.com/michaelsboost/Eye-Workout/stargazers) · [☕ Buy me a coffee](https://ko-fi.com/michaelsboost)**
+
+## 📄 License
+
+Licensed under the [MIT License](LICENSE).
+
+## 👋 Creator
+
+Created by **Michael Schwartz** · [michaelsboost.com](https://michaelsboost.com)
+
+---
+
+**👁️ Eye Workout — A moment for your eyes.**

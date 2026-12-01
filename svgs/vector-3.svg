@@ -1,0 +1,10 @@
+<svg viewBox="0 0 220 100" class="w-[72%] text-lime-200" :class="{'blinking':screen==='run' &amp;&amp; cue==='Blink quickly','blink-paused':paused}" fill="none" aria-hidden="true">
+            <g class="blink-eye">
+              <path d="M12 50 Q55 8 98 50 Q55 92 12 50Z" stroke="currentColor" stroke-width="4"></path>
+              <circle cx="55" cy="50" r="15" fill="currentColor"></circle>
+            </g>
+            <g class="blink-eye">
+              <path d="M122 50 Q165 8 208 50 Q165 92 122 50Z" stroke="currentColor" stroke-width="4"></path>
+              <circle cx="165" cy="50" r="15" fill="currentColor"></circle>
+            </g>
+          </svg>

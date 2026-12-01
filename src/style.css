@@ -1,0 +1,55 @@
+[x-cloak] {
+  display: none!important;
+}
+html {
+  background: #101b19;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  font-family: system-ui,sans-serif;
+}
+button:focus-visible,a:focus-visible {
+  outline: 2px solid #a7f3d0;
+  outline-offset: 4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    transition: none!important;
+  }
+}
+html {
+  background: #0b1710;
+}
+.forest-hero {
+  background: linear-gradient(0deg,#0b1710e8,#102a1870),radial-gradient(ellipse at 72% 10%,#d9c47c 0%,transparent 35%),linear-gradient(155deg,#385b36,#102a18 55%,#09150d);
+}
+.exercise-card {
+  background: #14251a;
+}
+.exercise-art {
+  background: radial-gradient(ellipse at 30% 10%,#678d39,transparent 65%),linear-gradient(140deg,#294a24,#0b1b10);
+}
+.blink-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.blinking .blink-eye {
+  animation: eye-blink .48s ease-in-out infinite;
+}
+.blink-paused .blink-eye {
+  animation-play-state: paused;
+}
+@keyframes eye-blink {
+  0%,100%,52% {
+    transform: scaleY(1);
+  }
+  24%,30% {
+    transform: scaleY(.045);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .blinking .blink-eye {
+    animation: none;
+  }
+}

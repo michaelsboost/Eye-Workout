@@ -1,235 +1,226 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
   <head>
-    <title>Michael's Eye Workout</title>
+    <title>Eye Workout</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="initial-scale=1.0">
-    <meta name="description" content="Do you want to improve your vision? Regular eye exercises may help you to improve eyesight and prevent eye diseases such as nearsightedness and farsightedness. This application contains eye exercises which might become a part of your vision therapy.">
-    <meta name="author" content="Michael Schwartz">
-    <meta http-equiv="X-UA-Compatible" content="IE=9" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="libraries/normalize/normalize.css" />
-    <link rel="stylesheet" href="libraries/polyui/polyui.css">
-    <link rel="stylesheet" href="libraries/font-awesome/css/all.min.css" />
-    <link rel="stylesheet" href="libraries/font-awesome/macset.css" />
-    <link rel="stylesheet" href="libraries/sweetalert2/sweetalert2.min.css" />
-    <link rel="stylesheet" href="libraries/hint/hint.min.css">
-    <link rel="stylesheet" href="css/style.css" />
-    <script src="libraries/jquery/jquery.js"></script>
-    <script src="libraries/jquery/jquery-migrate-1.2.1.min.js"></script>
-    <meta property="og:url"         content="https://michaelsboost.com/eyeworkout" />
-    <meta property="og:type"        content="website" />
-    <meta property="og:title"       content="Natural Eye Workout" />
-    <meta property="og:description" content="Do you want to improve your vision? Regular eye exercises may help you to improve eyesight and prevent eye diseases such as nearsightedness and farsightedness. This application contains eye exercises which might become a part of your vision therapy." />
-    <meta property="og:image"       content="https://raw.githubusercontent.com/michaelsboost/Eye-Workout/gh-pages/screenshot2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, interactive-widget=resizes-content">
+    <meta name="description" content="Gentle guided eye breaks and relaxation.">
+    <meta name="author" content="michaelsboost">
+    
+    <!-- PWA Metadata -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Eye Workout">
+    <meta name="theme-color" content="#0d1b12">
+    <meta name="apple-mobile-web-app-title" content="Eye Workout">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="msapplication-starturl" content="./index.html">
+    <meta name="msapplication-navbutton-color" content="#0d1b12">
+    
+    <!-- Open Graph -->
+    <meta property="og:url" content="https://michaelsboost.com/Eye-Workout/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Eye Workout">
+    <meta property="og:title" content="Eye Workout">
+    <meta property="og:description" content="Gentle guided eye breaks and relaxation.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/michaelsboost/Eye-Workout/main/imgs/promo.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Eye Workout — A moment for your eyes.">
+    
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Eye Workout">
+    <meta name="twitter:description" content="Gentle guided eye breaks and relaxation.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/michaelsboost/Eye-Workout/main/imgs/promo.png">
+    <meta name="twitter:image:alt" content="Eye Workout — A moment for your eyes.">
+    
+    <!-- Manifest and Icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="shortcut icon" type="image/svg+xml" href="imgs/logo.svg">
+    <link rel="icon" type="image/svg+xml" href="imgs/logo.svg">
+    <link rel="apple-touch-icon" href="imgs/logo.svg">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="dist/bundle.css">
+    
+    <!-- Dependencies -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
   </head>
   <body>
-    <!-- Home left and right side buttons -->
-    <div class="home leftbtns fixed">
-      <!-- Disclaimer -->
-      <h1 class="pointer headline-primary--grouped" id="disclaimer">
-        <span class="hint--right" aria-label="Disclaimer">
-          <i class="fa fa-exclamation-circle"></i>
-        </span>
-      </h1>
-      
-      <!-- Exercise Plan -->
-      <h1 class="pointer headline-primary--grouped" id="exerciseplan">
-        <span class="hint--right" aria-label="Exercise Plan">
-          <i class="fa fa-dumbbell"></i>
-        </span>
-      </h1>
-      
-      <!-- William Bates -->
-      <h1 class="pointer headline-primary--grouped" id="williambates">
-        <span class="hint--right" aria-label="William Bates">
-          <i class="fa fa-user-circle"></i>
-        </span>
-      </h1>
-      
-      <!-- Farsightedness -->
-      <h1 class="pointer headline-primary--grouped" id="farsightedness">
-        <span class="hint--right" aria-label="Farsightedness">
-          <i class="fa fa-eye"></i>
-        </span>
-      </h1>
-      
-      <!-- Nearsightedness -->
-      <h1 class="pointer headline-primary--grouped" id="nearsightedness">
-        <span class="hint--right" aria-label="Nearsightedness">
-          <i class="fa fa-eye-slash"></i>
-        </span>
-      </h1>
-      
-      <!-- Nutrition -->
-      <h1 class="pointer headline-primary--grouped" id="nutrition">
-        <span class="hint--right" aria-label="Nutrition">
-          <i class="fa fa-utensils"></i>
-        </span>
-      </h1>
-      
-      <!-- What To Read? -->
-      <h1 class="pointer headline-primary--grouped" id="whattoread">
-        <span class="hint--right" aria-label="What To Read?">
-          <i class="fa fa-book"></i>
-        </span>
-      </h1>
-      
-      <!-- Main Info -->
-      <h1 class="pointer headline-primary--grouped" id="maininfo">
-        <span class="hint--right" aria-label="Main Info">
-          <i class="fa fa-info-circle"></i>
-        </span>
-      </h1>
-    </div>
-    <div class="home rightbtns fixed">
-      <!-- Store Button -->
-      <h1 class="pointer headline-primary--grouped">
-        <a href="http://michaelsboost.com/store" target="_blank">
-          <span class="hint--left" aria-label="Store">
-            <i class="fa fa-shopping-cart"></i>
-          </span>
-        </a>
-      </h1>
-      
-      <!-- Donate Button -->
-      <h1 class="pointer headline-primary--grouped">
-        <a href="http://michaelsboost.com/donate" target="_blank">
-          <span class="hint--left" aria-label="Donate">
-            <i class="fa fa-hands-helping"></i>
-          </span>
-        </a>
-      </h1>
-    </div>
-    
-    <!-- Lessons left and right side buttons -->
-    <div class="hide exercise rightbtns fixed">
-      <!-- Quit Exercise -->
-      <h1 class="pointer headline-primary--grouped" id="quitexercise">
-        <span class="hint--left" aria-label="Quit Exercise">
-          <i class="fa fa-times"></i>
-        </span>
-      </h1>
-    </div>
-    
-    <!-- Centered Plan Area -->
-    <div class="table">
-      <div class="cell">
-        <div class="grid" data-display="grid">
-          <div class="centered grid__col--9 mainpage">
-
-            <!-- Main Page -->
-            <div class="selectdropdowns center" data-display="mainpage">
-              <svg class="mainpageeyes" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="isolation:isolate; width:100%;" viewBox="0 0 501 202" preserveAspectRatio="xMidYMax meet">
-                <defs>
-                  <clipPath id="_clipPath_pWFUjqryexT3w1Xyz9Ir1RCexbenTqY6">
-                    <rect width="501" height="202" />
-                  </clipPath>
-                </defs>
-                <g clip-path="url(#_clipPath_pWFUjqryexT3w1Xyz9Ir1RCexbenTqY6)">
-                  <g>
-                    <g>
-                      <circle vector-effect="non-scaling-stroke" cx="399.9999999999999" cy="101.00000000000013" r="101.00000000000011" fill="rgb(136,204,0)" />
-                      <circle vector-effect="non-scaling-stroke" cx="399.9999999999999" cy="101.00000000000017" r="89.15388224255213" fill="rgb(84,145,16)" />
-                      <circle vector-effect="non-scaling-stroke" cx="399.9999999999999" cy="101.00000000000017" r="86.55577268884764" fill="rgb(255,255,255)" />
-                      <clipPath id="_clipPath_nXnWzWQZVJf3WgZlx2PUH7ezR2SPcbhd">
-                        <circle vector-effect="non-scaling-stroke" cx="399.9999999999999" cy="101.00000000000017" r="86.55577268884764" fill="rgb(255,255,255)" />
-                      </clipPath>
-                      <g clip-path="url(#_clipPath_nXnWzWQZVJf3WgZlx2PUH7ezR2SPcbhd)">
-                        <radialGradient id="_rgradient_0" fx="0.5" fy="0.5" cx="0.5" cy="0.5" r="0.5" gradientTransform="matrix(305.865,0,0,305.865,217.672,-83.07)" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stop-opacity="1" style="stop-color:rgb(255,255,255)" />
-                          <stop offset="100%" stop-opacity="1" style="stop-color:rgb(214,237,178)" />
-                        </radialGradient>
-                        <circle vector-effect="non-scaling-stroke" cx="370.6045623594781" cy="69.86306401443477" r="152.93265981654383" fill="url(#_rgradient_0)" />
-                        <g>
-                          <circle vector-effect="non-scaling-stroke" cx="399.9999999999999" cy="101.00000000000011" r="39.9884753726767" fill="rgb(130,195,0)" />
-                          <circle vector-effect="non-scaling-stroke" cx="399.81950408080627" cy="99.41490065862888" r="25.13518144317777" fill="rgb(77,124,32)" />
-                          <circle vector-effect="non-scaling-stroke" cx="408.89966211351896" cy="89.2249589490973" r="8.410743607787879" fill="rgb(255,255,255)" />
-                          <circle vector-effect="non-scaling-stroke" cx="399.81950408080627" cy="80.8142153413092" r="3.364297443115163" fill="rgb(255,255,255)" />
-                          <circle vector-effect="non-scaling-stroke" cx="392.81723446251874" cy="80.8142153413092" r="1.6821487215576099" fill="rgb(255,255,255)" />
-                        </g>
-                      </g>
-                      <clipPath id="_clipPath_RQ8VXRAh2Vvq3L3BYfmXzpFdvjiKeK3R">
-                        <circle vector-effect="non-scaling-stroke" cx="400" cy="100.99999999999994" r="87.5" fill="rgb(255,255,255)" />
-                      </clipPath>
-                      <g clip-path="url(#_clipPath_RQ8VXRAh2Vvq3L3BYfmXzpFdvjiKeK3R)" class="eyelids">
-                        <path d=" M 312.5 13.5 L 487.5 13.5 L 487.5 102.516 C 427.833 122.272 369.51 122.282 312.5 102.516 L 312.5 13.5 Z " fill="rgb(66,113,13)" class="toplid" />
-                        <path d=" M 312.5 102.516 C 367.722 110.717 426.066 110.727 487.5 102.516 L 487.5 191.532 L 312.5 191.532 L 312.5 102.516 Z " fill="rgb(66,113,13)" class="bottomlid" />
-                      </g>
-                    </g>
-                    <g>
-                      <circle vector-effect="non-scaling-stroke" cx="101.00000000000013" cy="101.00000000000018" r="101.00000000000011" fill="rgb(136,204,0)" />
-                      <circle vector-effect="non-scaling-stroke" cx="101.0000000000001" cy="101.00000000000027" r="89.15388224255213" fill="rgb(84,145,16)" />
-                      <circle vector-effect="non-scaling-stroke" cx="100.99999999999983" cy="101.00000000000011" r="86.55577268884764" fill="rgb(255,255,255)" />
-                      <clipPath id="_clipPath_OpWKe2KrnuaLnmXneJruEQiTSQ0mj1tN">
-                        <circle vector-effect="non-scaling-stroke" cx="100.99999999999983" cy="101.00000000000011" r="86.55577268884764" fill="rgb(255,255,255)" />
-                      </clipPath>
-                      <g clip-path="url(#_clipPath_OpWKe2KrnuaLnmXneJruEQiTSQ0mj1tN)">
-                        <radialGradient id="_rgradient_1" fx="0.5" fy="0.5" cx="0.5" cy="0.5" r="0.5" gradientTransform="matrix(305.865,0,0,305.865,-81.328,-83.07)" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stop-opacity="1" style="stop-color:rgb(255,255,255)" />
-                          <stop offset="100%" stop-opacity="1" style="stop-color:rgb(214,237,178)" />
-                        </radialGradient>
-                        <circle vector-effect="non-scaling-stroke" cx="71.60456235947805" cy="69.86306401443471" r="152.93265981654383" fill="url(#_rgradient_1)" />
-                        <g>
-                          <circle vector-effect="non-scaling-stroke" cx="100.99999999999983" cy="101.00000000000006" r="39.988475372676675" fill="rgb(130,195,0)" />
-                          <circle vector-effect="non-scaling-stroke" cx="100.81950408080627" cy="99.41490065862882" r="25.135181443177785" fill="rgb(77,124,32)" />
-                          <circle vector-effect="non-scaling-stroke" cx="109.89966211351884" cy="89.22495894909724" r="8.410743607787907" fill="rgb(255,255,255)" />
-                          <circle vector-effect="non-scaling-stroke" cx="100.81950408080627" cy="80.81421534130914" r="3.364297443115177" fill="rgb(255,255,255)" />
-                          <circle vector-effect="non-scaling-stroke" cx="93.81723446251874" cy="80.81421534130914" r="1.6821487215575956" fill="rgb(255,255,255)" />
-                        </g>
-                      </g>
-                      <clipPath id="_clipPath_ljJqvodtt6AXKjmoE1LJLIsUeoCvgB8i">
-                        <circle vector-effect="non-scaling-stroke" cx="101.00000000000011" cy="100.99999999999994" r="87.5" fill="rgb(255,255,255)" />
-                      </clipPath>
-                      <g clip-path="url(#_clipPath_ljJqvodtt6AXKjmoE1LJLIsUeoCvgB8i)" class="eyelids">
-                        <path d=" M 13.5 13.5 L 188.5 13.5 L 188.5 102.516 C 128.833 122.272 70.51 122.282 13.5 102.516 L 13.5 13.5 Z " fill="rgb(66,113,13)" class="toplid" />
-                        <path d=" M 13.5 102.516 C 68.722 110.717 127.066 110.727 188.5 102.516 L 188.5 191.532 L 13.5 191.532 L 13.5 102.516 Z " fill="rgb(66,113,13)" class="bottomlid" />
-                      </g>
-                    </g>
-                  </g>
-                </g>
-              </svg>
-              
-              <p>&nbsp;</p>
-
-              <img id="hOrintation" src="svgs/eyeworkout.svg" alt="Eye Workout" style="width: 360px; max-width: 100%;">
-
-              <p>&nbsp;</p>
-              
-              <button class="btn--info lightgreen fill" id="startworkout" data-action="bounce">
-                Start Workout
-              </button>
-            </div>
-            
-            <!-- Start Exercise -->
-            <div class="hide selectdropdowns center" data-display="exercise">
-              <p>&nbsp;</p>
-              
-              <h1 class="center headline-primary--grouped uppercase" id="exHeader"></h1>
-              
-              <div id="palmingoutput"></div>
-              
-              <button class="hide btn--info lightgreen fill nomarw hint--top" id="redoEx" data-action="bounce" aria-label="Redo Exercise">
-                Redo Exercise
-              </button>
-              <button class="hide btn--info lightgreen fill nomarw hint--top" id="nextEx" data-action="bounce" aria-label="Next Exercise">
-                Next Exercise
-              </button>
+    <main x-data="eyeWorkout()" x-cloak="" class="min-h-screen bg-[#0b1710] text-[#e7eee8]" @keydown.window="keys($event)">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6">
+        <header class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <svg width="38" height="38" viewBox="0 0 40 40" fill="none" class="text-lime-300">
+              <path d="M3 20Q20 0 37 20Q20 40 3 20Z" stroke="currentColor" stroke-width="2"></path>
+              <circle cx="20" cy="20" r="6" fill="currentColor"></circle>
+            </svg>
+            <div>
+              <h1 class="font-semibold text-xl">Eye Workout</h1>
+              <p class="text-xs text-lime-200/60">A moment for your eyes</p>
             </div>
           </div>
-        </div>
+          <button @click="sound=!sound; if(!sound &amp;&amp; window.speechSynthesis) speechSynthesis.cancel(); else if(sound &amp;&amp; screen==='run') speak(cue)" class="rounded-full border border-white/15 px-4 py-2 text-xs" x-text="sound?'Voice on':'Voice off'">
+          </button>
+        </header>
+        <section x-show="screen==='home'">
+          <div class="forest-hero rounded-3xl overflow-hidden text-center px-6 py-12 sm:py-20 mb-8">
+            <svg viewBox="0 0 240 100" class="w-32 mx-auto text-lime-300 mb-5">
+              <path d="M10 50Q120 -35 230 50Q120 135 10 50Z" fill="none" stroke="currentColor" stroke-width="4"></path>
+              <circle cx="120" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="4"></circle>
+              <circle cx="120" cy="50" r="12" fill="currentColor"></circle>
+            </svg>
+            <p class="uppercase tracking-[.25em] text-xs text-lime-200 mb-3">A moment for your eyes</p>
+            <h2 class="text-4xl sm:text-6xl font-bold">Eye Workout</h2>
+            <p class="mt-4 text-white/80 max-w-lg mx-auto">Take a gentle break from screens with guided movements, blinking and relaxation.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
+              <button @click="start()" class="rounded-full bg-lime-300 text-green-950 font-semibold px-8 py-4">
+                Start workout · <span x-text="Math.ceil(total/60)+' min'"></span> ▶
+              </button>
+              <button @click="$refs.library.scrollIntoView({behavior:'smooth'})" class="rounded-full border border-lime-200/60 px-8 py-4">Browse exercises</button>
+            </div>
+            <button @click="$refs.resources.scrollIntoView({behavior:'smooth'})" class="mt-5 text-sm text-lime-200 underline underline-offset-4">Learn &amp; Resources ↓</button>
+          </div>
+          <div x-ref="library" class="flex justify-between items-center mb-5">
+            <h3 class="text-2xl font-semibold">Eye exercises</h3>
+            <span class="text-xs text-white/60" x-text="exercises.length+' exercises'"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <template x-for="(e,i) in exercises" :key="i">
+              <button @click="start(i)" class="exercise-card rounded-2xl overflow-hidden border border-white/10 hover:border-lime-300/60 flex sm:flex-col text-left items-center sm:items-stretch">
+                <span class="exercise-art w-20 h-24 sm:w-full sm:h-32 shrink-0 grid place-items-center text-4xl sm:text-6xl text-lime-200" x-text="e.icon"></span><span class="p-4 flex-1"><span class="block font-semibold text-lg" x-text="e.name"></span><span class="block text-xs text-white/60 mt-1" x-text="e.desc"></span><span class="block text-xs text-lime-200 mt-2" x-text="e.seconds+' sec'"></span></span><span class="sm:hidden pr-4">›</span>
+              </button>
+            </template>
+          </div>
+          <section class="mt-10" x-ref="resources">
+            <p class="uppercase tracking-widest text-xs text-lime-200/70">Explore &amp; learn</p>
+            <h3 class="text-2xl font-semibold mt-2">Learn &amp; Resources</h3>
+            <p class="text-sm text-white/60 mt-2">Explore the history of eye exercises, original literature and modern eye-care guidance.</p>
+            <div class="grid sm:grid-cols-2 gap-4 mt-5">
+              <article class="exercise-card rounded-2xl border border-white/10 p-5">
+                <p class="text-xs text-lime-200">History · 1860–1931</p>
+                <h4 class="text-xl font-semibold mt-2">Dr. William H. Bates</h4>
+                <p class="text-sm text-white/70 mt-2">An American ophthalmologist who developed the Bates Method, emphasizing relaxation and visual habits. His historical theories about correcting refractive errors are not supported by reliable clinical evidence.</p>
+                <a class="inline-block mt-4 text-lime-200 underline" href="https://en.wikipedia.org/wiki/Bates_method" target="_blank" rel="noopener noreferrer">Explore the history ↗</a>
+              </article>
+              <article class="exercise-card rounded-2xl border border-white/10 p-5">
+                <p class="text-xs text-lime-200">Original literature · 1920</p>
+                <h4 class="text-xl font-semibold mt-2">Perfect Sight Without Glasses</h4>
+                <p class="text-sm text-white/70 mt-2">William H. Bates — the original historical account of his method.</p>
+                <a class="inline-block mt-4 text-lime-200 underline" href="https://archive.org/search?query=William+Bates+Perfect+Sight+Without+Glasses" target="_blank" rel="noopener noreferrer">Find the original book ↗</a>
+              </article>
+              <article class="exercise-card rounded-2xl border border-white/10 p-5">
+                <h4 class="text-xl font-semibold">Further reading</h4>
+                <ul class="space-y-3 mt-4 text-sm text-lime-200">
+                  <li>
+                    <a class="underline" href="https://openlibrary.org/search?q=Bates+Method+Nuggets" target="_blank" rel="noopener noreferrer">Bates Method Nuggets — Esther Joy van der Werf ↗</a>
+                  </li>
+                  <li>
+                    <a class="underline" href="https://archive.org/search?query=William+Bates+Better+Eyesight" target="_blank" rel="noopener noreferrer">Better Eyesight magazines (1919–1931) ↗</a>
+                  </li>
+                  <li>
+                    <a class="underline" href="https://openlibrary.org/search?q=Love+Your+Eyes+Marie+Wilson" target="_blank" rel="noopener noreferrer">Love Your Eyes — Marie Wilson ↗</a>
+                  </li>
+                  <li>
+                    <a class="underline" href="https://openlibrary.org/search?q=Total+Health+at+the+Computer" target="_blank" rel="noopener noreferrer">Total Health at the Computer ↗</a>
+                  </li>
+                </ul>
+                <p class="text-xs text-white/50 mt-4">Historical and alternative literature, not clinical recommendations.</p>
+              </article>
+              <article class="exercise-card rounded-2xl border border-white/10 p-5">
+                <h4 class="text-xl font-semibold">Modern eye care</h4>
+                <p class="text-sm text-white/70 mt-2">Take regular screen breaks, blink normally, and seek professional care for persistent symptoms. Exercises do not replace corrective lenses or prescribed treatment.</p>
+                <div class="flex flex-col gap-3 mt-4 text-sm text-lime-200">
+                  <a class="underline" href="https://www.nei.nih.gov/" target="_blank" rel="noopener noreferrer">National Eye Institute ↗</a><a class="underline" href="https://www.aao.org/eye-health" target="_blank" rel="noopener noreferrer">American Academy of Ophthalmology ↗</a>
+                </div>
+              </article>
+            </div>
+          </section>
+          <p class="text-xs leading-relaxed text-white/45 mt-8">For relaxation and screen breaks, not a treatment for vision disorders. Keep movements comfortable; stop if you experience pain, dizziness or double vision. Do not press on your eyes.</p>
+          <p class="text-xs mt-5 text-white/40">
+            Completed sessions: <span x-text="completed"></span> · <a class="underline" href="https://github.com/michaelsboost/Eye-Workout" target="_blank" rel="noopener">Open source</a>
+          </p>
+        </section>
+        <section x-show="screen==='run'" class="text-center max-w-xl mx-auto">
+          <div class="flex justify-between text-xs text-white/60">
+            <button @click="quit()">← Exit</button>
+            <span x-text="(index+1)+' / '+queue.length"></span>
+          </div>
+          <div class="h-1 bg-white/10 rounded-full mt-4 overflow-hidden">
+            <div class="h-full bg-lime-300 transition-all" :style="'width:'+((index+(1-remaining/current.seconds))/queue.length*100)+'%'">
+            </div>
+          </div>
+          <h2 class="text-3xl font-light mt-8" x-text="current.name">
+          </h2>
+          <p class="text-sm text-white/60 mt-3 min-h-[48px]" x-text="current.desc">
+          </p>
+          <div class="relative aspect-square max-w-[290px] mx-auto my-5 rounded-full border border-lime-200/15 bg-[#14271a] overflow-hidden">
+            <div class="absolute inset-[16%] rounded-full border border-dashed border-lime-200/15">
+            </div>
+            <div class="absolute inset-0 grid place-items-center" x-show="current.kind==='rest' &amp;&amp; cue!=='Blink quickly'">
+              <span class="text-6xl text-lime-200" x-text="cue.startsWith('Rub')?'✋ ✋':'◡ ◡'"></span>
+            </div>
+            <div class="absolute inset-0 grid place-items-center" x-show="cue==='Blink quickly'" aria-label="Two eyes blinking together">
+              <svg viewBox="0 0 220 100" class="w-[72%] text-lime-200" :class="{'blinking':screen==='run' &amp;&amp; cue==='Blink quickly','blink-paused':paused}" fill="none" aria-hidden="true">
+                <g class="blink-eye">
+                  <path d="M12 50 Q55 8 98 50 Q55 92 12 50Z" stroke="currentColor" stroke-width="4"></path>
+                  <circle cx="55" cy="50" r="15" fill="currentColor"></circle>
+                </g>
+                <g class="blink-eye">
+                  <path d="M122 50 Q165 8 208 50 Q165 92 122 50Z" stroke="currentColor" stroke-width="4"></path>
+                  <circle cx="165" cy="50" r="15" fill="currentColor"></circle>
+                </g>
+              </svg>
+            </div>
+            <div x-show="current.kind==='move' &amp;&amp; cue!=='Blink quickly'" class="absolute w-6 h-6 -ml-3 -mt-3 rounded-full bg-lime-200 shadow-[0_0_30px_#a7f3d080] transition-all duration-700" :style="'left:'+point[0]+'%;top:'+point[1]+'%'">
+            </div>
+          </div>
+          <p x-show="current.kind==='focus'" class="text-sm text-white/60">Use your real finger and a distant object, not the screen.</p>
+          <p class="text-lime-200 min-h-[48px]" aria-live="polite" x-text="cue">
+          </p>
+          <div class="text-5xl font-light tabular-nums" x-text="format(remaining)">
+          </div>
+          <div class="grid grid-cols-3 gap-3 mt-8">
+            <button @click="redo()" class="rounded-2xl border border-white/15 py-4">Restart</button>
+            <button @click="toggle()" class="rounded-2xl bg-lime-200 text-[#10251c] font-semibold" x-text="paused?'Resume':'Pause'">
+            </button>
+            <button @click="next()" class="rounded-2xl border border-white/15">Next →</button>
+          </div>
+        </section>
+        <section x-show="screen==='done'" class="text-center py-20 max-w-xl mx-auto">
+          <div class="text-6xl text-lime-200 mb-8">
+            ✓
+          </div>
+          <h2 class="text-4xl font-light">Well done.</h2>
+          <p class="text-white/60 mt-4">Take a moment to enjoy the break.</p>
+          <button @click="screen='home'" class="mt-10 w-full rounded-2xl bg-lime-200 text-[#10251c] py-4 font-semibold">Back to home</button>
+        </section>
       </div>
-    </div>
+    </main>
 
-    <script src="js/detecthttp.js"></script>
-    <script src="libraries/alertifyjs/alertify.min.js"></script>
-    <script src="libraries/sweetalert2/sweetalert2.all.min.js"></script>
-    <script src="libraries/greensock/src/minified/TweenMax.min.js"></script>
-    <script src="libraries/shortcut/shortcut.js"></script>
-    <script src="js/script.js"></script>
+    <script src="dist/script.js"></script>
+    <script src="https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-sw.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          reg.addEventListener('updatefound', () => {
+            const newSW = reg.installing;
+            newSW.addEventListener('statechange', () => {
+              if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+                // Notify the user and reload if they confirm
+                if (confirm('A new version is available. Reload now?')) {
+                  window.location.reload();
+                }
+              }
+            });
+          });
+        });
+
+        // Ensure immediate activation of a new service worker
+        navigator.serviceWorker.ready.then(registration => {
+          registration.active.postMessage({ type: 'SKIP_WAITING' });
+        });
+      }
+    </script>
   </body>
 </html>

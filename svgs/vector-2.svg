@@ -1,0 +1,5 @@
+<svg viewBox="0 0 240 100" class="w-32 mx-auto text-lime-300 mb-5">
+          <path d="M10 50Q120 -35 230 50Q120 135 10 50Z" fill="none" stroke="currentColor" stroke-width="4"></path>
+          <circle cx="120" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="4"></circle>
+          <circle cx="120" cy="50" r="12" fill="currentColor"></circle>
+        </svg>

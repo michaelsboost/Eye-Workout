@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Eye Workout logo">
+  <rect width="1024" height="1024" fill="#041a12"/>
+  <path d="M 180,512 Q 512,122 844,512 Q 512,902 180,512 Z" fill="none" stroke="#d5fa91" stroke-width="50" stroke-linejoin="miter"/>
+  <circle cx="512" cy="512" r="114" fill="#d5fa91"/>
+</svg>

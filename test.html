@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <title>Eye Workout</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, interactive-widget=resizes-content">
+    <meta name="description" content="Gentle guided eye breaks and relaxation.">
+    <meta name="author" content="michaelsboost">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Eye Workout">
+    <meta name="theme-color" content="#13171f">
+    <meta name="apple-mobile-web-app-title" content="Eye Workout">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="msapplication-starturl" content="./index.html">
+    <meta name="msapplication-navbutton-color" content="#13171f">
+    <meta property="og:url" content="https://michaelsboost.com/Eye-Workout/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Eye Workout" />
+    <meta property="og:description" content="Gentle guided eye breaks and relaxation." />
+    <link rel="shortcut icon" type="image/x-icon" href="imgs/logo.svg">
+    <link rel="icon" type="image/svg+xml" href="imgs/logo.svg" />
+    <link rel="apple-touch-icon" href="imgs/logo.svg">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+  
+    <link rel="stylesheet" href="src/style.css">
+  </head>
+  <body>
+
+<main x-data="eyeWorkout()" x-cloak="" class="min-h-screen bg-[#0b1710] text-[#e7eee8]" @keydown.window="keys($event)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6">
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" class="text-lime-300">
+          <path d="M3 20Q20 0 37 20Q20 40 3 20Z" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="20" cy="20" r="6" fill="currentColor"></circle>
+        </svg>
+        <div>
+          <h1 class="font-semibold text-xl">Eye Workout</h1>
+          <p class="text-xs text-lime-200/60">A moment for your eyes</p>
+        </div>
+      </div>
+      <button @click="sound=!sound; if(!sound &amp;&amp; window.speechSynthesis) speechSynthesis.cancel(); else if(sound &amp;&amp; screen==='run') speak(cue)" class="rounded-full border border-white/15 px-4 py-2 text-xs" x-text="sound?'Voice on':'Voice off'">
+      </button>
+    </header>
+    <section x-show="screen==='home'">
+      <div class="forest-hero rounded-3xl overflow-hidden text-center px-6 py-12 sm:py-20 mb-8">
+        <svg viewBox="0 0 240 100" class="w-32 mx-auto text-lime-300 mb-5">
+          <path d="M10 50Q120 -35 230 50Q120 135 10 50Z" fill="none" stroke="currentColor" stroke-width="4"></path>
+          <circle cx="120" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="4"></circle>
+          <circle cx="120" cy="50" r="12" fill="currentColor"></circle>
+        </svg>
+        <p class="uppercase tracking-[.25em] text-xs text-lime-200 mb-3">A moment for your eyes</p>
+        <h2 class="text-4xl sm:text-6xl font-bold">Eye Workout</h2>
+        <p class="mt-4 text-white/80 max-w-lg mx-auto">Take a gentle break from screens with guided movements, blinking and relaxation.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
+          <button @click="start()" class="rounded-full bg-lime-300 text-green-950 font-semibold px-8 py-4">
+            Start workout · <span x-text="Math.ceil(total/60)+' min'"></span> ▶
+          </button>
+          <button @click="$refs.library.scrollIntoView({behavior:'smooth'})" class="rounded-full border border-lime-200/60 px-8 py-4">Browse exercises</button>
+        </div>
+        <button @click="$refs.resources.scrollIntoView({behavior:'smooth'})" class="mt-5 text-sm text-lime-200 underline underline-offset-4">Learn &amp; Resources ↓</button>
+      </div>
+      <div x-ref="library" class="flex justify-between items-center mb-5">
+        <h3 class="text-2xl font-semibold">Eye exercises</h3>
+        <span class="text-xs text-white/60" x-text="exercises.length+' exercises'"></span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <template x-for="(e,i) in exercises" :key="i">
+          <button @click="start(i)" class="exercise-card rounded-2xl overflow-hidden border border-white/10 hover:border-lime-300/60 flex sm:flex-col text-left items-center sm:items-stretch">
+            <span class="exercise-art w-20 h-24 sm:w-full sm:h-32 shrink-0 grid place-items-center text-4xl sm:text-6xl text-lime-200" x-text="e.icon"></span><span class="p-4 flex-1"><span class="block font-semibold text-lg" x-text="e.name"></span><span class="block text-xs text-white/60 mt-1" x-text="e.desc"></span><span class="block text-xs text-lime-200 mt-2" x-text="e.seconds+' sec'"></span></span><span class="sm:hidden pr-4">›</span>
+          </button>
+        </template>
+      </div>
+      <section class="mt-10" x-ref="resources">
+        <p class="uppercase tracking-widest text-xs text-lime-200/70">Explore &amp; learn</p>
+        <h3 class="text-2xl font-semibold mt-2">Learn &amp; Resources</h3>
+        <p class="text-sm text-white/60 mt-2">Explore the history of eye exercises, original literature and modern eye-care guidance.</p>
+        <div class="grid sm:grid-cols-2 gap-4 mt-5">
+          <article class="exercise-card rounded-2xl border border-white/10 p-5">
+            <p class="text-xs text-lime-200">History · 1860–1931</p>
+            <h4 class="text-xl font-semibold mt-2">Dr. William H. Bates</h4>
+            <p class="text-sm text-white/70 mt-2">An American ophthalmologist who developed the Bates Method, emphasizing relaxation and visual habits. His historical theories about correcting refractive errors are not supported by reliable clinical evidence.</p>
+            <a class="inline-block mt-4 text-lime-200 underline" href="https://en.wikipedia.org/wiki/Bates_method" target="_blank" rel="noopener noreferrer">Explore the history ↗</a>
+          </article>
+          <article class="exercise-card rounded-2xl border border-white/10 p-5">
+            <p class="text-xs text-lime-200">Original literature · 1920</p>
+            <h4 class="text-xl font-semibold mt-2">Perfect Sight Without Glasses</h4>
+            <p class="text-sm text-white/70 mt-2">William H. Bates — the original historical account of his method.</p>
+            <a class="inline-block mt-4 text-lime-200 underline" href="https://archive.org/search?query=William+Bates+Perfect+Sight+Without+Glasses" target="_blank" rel="noopener noreferrer">Find the original book ↗</a>
+          </article>
+          <article class="exercise-card rounded-2xl border border-white/10 p-5">
+            <h4 class="text-xl font-semibold">Further reading</h4>
+            <ul class="space-y-3 mt-4 text-sm text-lime-200">
+              <li>
+                <a class="underline" href="https://openlibrary.org/search?q=Bates+Method+Nuggets" target="_blank" rel="noopener noreferrer">Bates Method Nuggets — Esther Joy van der Werf ↗</a>
+              </li>
+              <li>
+                <a class="underline" href="https://archive.org/search?query=William+Bates+Better+Eyesight" target="_blank" rel="noopener noreferrer">Better Eyesight magazines (1919–1931) ↗</a>
+              </li>
+              <li>
+                <a class="underline" href="https://openlibrary.org/search?q=Love+Your+Eyes+Marie+Wilson" target="_blank" rel="noopener noreferrer">Love Your Eyes — Marie Wilson ↗</a>
+              </li>
+              <li>
+                <a class="underline" href="https://openlibrary.org/search?q=Total+Health+at+the+Computer" target="_blank" rel="noopener noreferrer">Total Health at the Computer ↗</a>
+              </li>
+            </ul>
+            <p class="text-xs text-white/50 mt-4">Historical and alternative literature, not clinical recommendations.</p>
+          </article>
+          <article class="exercise-card rounded-2xl border border-white/10 p-5">
+            <h4 class="text-xl font-semibold">Modern eye care</h4>
+            <p class="text-sm text-white/70 mt-2">Take regular screen breaks, blink normally, and seek professional care for persistent symptoms. Exercises do not replace corrective lenses or prescribed treatment.</p>
+            <div class="flex flex-col gap-3 mt-4 text-sm text-lime-200">
+              <a class="underline" href="https://www.nei.nih.gov/" target="_blank" rel="noopener noreferrer">National Eye Institute ↗</a><a class="underline" href="https://www.aao.org/eye-health" target="_blank" rel="noopener noreferrer">American Academy of Ophthalmology ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <p class="text-xs leading-relaxed text-white/45 mt-8">For relaxation and screen breaks, not a treatment for vision disorders. Keep movements comfortable; stop if you experience pain, dizziness or double vision. Do not press on your eyes.</p>
+      <p class="text-xs mt-5 text-white/40">
+        Completed sessions: <span x-text="completed"></span> · <a class="underline" href="https://github.com/michaelsboost/Eye-Workout" target="_blank" rel="noopener">Open source</a>
+      </p>
+    </section>
+    <section x-show="screen==='run'" class="text-center max-w-xl mx-auto">
+      <div class="flex justify-between text-xs text-white/60">
+        <button @click="quit()">← Exit</button>
+        <span x-text="(index+1)+' / '+queue.length"></span>
+      </div>
+      <div class="h-1 bg-white/10 rounded-full mt-4 overflow-hidden">
+        <div class="h-full bg-lime-300 transition-all" :style="'width:'+((index+(1-remaining/current.seconds))/queue.length*100)+'%'">
+        </div>
+      </div>
+      <h2 class="text-3xl font-light mt-8" x-text="current.name">
+      </h2>
+      <p class="text-sm text-white/60 mt-3 min-h-[48px]" x-text="current.desc">
+      </p>
+      <div class="relative aspect-square max-w-[290px] mx-auto my-5 rounded-full border border-lime-200/15 bg-[#14271a] overflow-hidden">
+        <div class="absolute inset-[16%] rounded-full border border-dashed border-lime-200/15">
+        </div>
+        <div class="absolute inset-0 grid place-items-center" x-show="current.kind==='rest' &amp;&amp; cue!=='Blink quickly'">
+          <span class="text-6xl text-lime-200" x-text="cue.startsWith('Rub')?'✋ ✋':'◡ ◡'"></span>
+        </div>
+        <div class="absolute inset-0 grid place-items-center" x-show="cue==='Blink quickly'" aria-label="Two eyes blinking together">
+          <svg viewBox="0 0 220 100" class="w-[72%] text-lime-200" :class="{'blinking':screen==='run' &amp;&amp; cue==='Blink quickly','blink-paused':paused}" fill="none" aria-hidden="true">
+            <g class="blink-eye">
+              <path d="M12 50 Q55 8 98 50 Q55 92 12 50Z" stroke="currentColor" stroke-width="4"></path>
+              <circle cx="55" cy="50" r="15" fill="currentColor"></circle>
+            </g>
+            <g class="blink-eye">
+              <path d="M122 50 Q165 8 208 50 Q165 92 122 50Z" stroke="currentColor" stroke-width="4"></path>
+              <circle cx="165" cy="50" r="15" fill="currentColor"></circle>
+            </g>
+          </svg>
+        </div>
+        <div x-show="current.kind==='move' &amp;&amp; cue!=='Blink quickly'" class="absolute w-6 h-6 -ml-3 -mt-3 rounded-full bg-lime-200 shadow-[0_0_30px_#a7f3d080] transition-all duration-700" :style="'left:'+point[0]+'%;top:'+point[1]+'%'">
+        </div>
+      </div>
+      <p x-show="current.kind==='focus'" class="text-sm text-white/60">Use your real finger and a distant object, not the screen.</p>
+      <p class="text-lime-200 min-h-[48px]" aria-live="polite" x-text="cue">
+      </p>
+      <div class="text-5xl font-light tabular-nums" x-text="format(remaining)">
+      </div>
+      <div class="grid grid-cols-3 gap-3 mt-8">
+        <button @click="redo()" class="rounded-2xl border border-white/15 py-4">Restart</button>
+        <button @click="toggle()" class="rounded-2xl bg-lime-200 text-[#10251c] font-semibold" x-text="paused?'Resume':'Pause'">
+        </button>
+        <button @click="next()" class="rounded-2xl border border-white/15">Next →</button>
+      </div>
+    </section>
+    <section x-show="screen==='done'" class="text-center py-20 max-w-xl mx-auto">
+      <div class="text-6xl text-lime-200 mb-8">
+        ✓
+      </div>
+      <h2 class="text-4xl font-light">Well done.</h2>
+      <p class="text-white/60 mt-4">Take a moment to enjoy the break.</p>
+      <button @click="screen='home'" class="mt-10 w-full rounded-2xl bg-lime-200 text-[#10251c] py-4 font-semibold">Back to home</button>
+    </section>
+  </div>
+</main>
+
+
+<script src="https://michaelsboost.com/TailwindCSSMod/tailwind-mod.min.js"></script>
+    
+<script src="dist/script.js"></script>
+  </body>
+</html>
